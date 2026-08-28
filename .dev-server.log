@@ -1,0 +1,34 @@
+
+> ecommerce-agent-sor@0.1.0 dev
+> next dev
+
+  ▲ Next.js 14.2.35
+  - Local:        http://localhost:3000
+
+ ✓ Starting...
+ ✓ Ready in 4.2s
+ ○ Compiling / ...
+ ✓ Compiled / in 8.7s (596 modules)
+ GET / 307 in 9264ms
+ ✓ Compiled in 747ms (281 modules)
+ ○ Compiling /api/agent ...
+ ✓ Compiled /api/agent in 9.1s (333 modules)
+ POST /api/agent 200 in 9364ms
+ POST /api/agent 200 in 23ms
+ POST /api/agent 200 in 13ms
+ ✓ Compiled /api/audit in 304ms (57 modules)
+ GET /api/audit 200 in 435ms
+ ✓ Compiled in 29ms
+ ✓ Compiled /api/agent in 212ms (64 modules)
+ POST /api/agent 200 in 295ms
+ POST /api/agent 200 in 20ms
+ POST /api/agent 200 in 13ms
+ ✓ Compiled /api/audit in 68ms (66 modules)
+ GET /api/audit 200 in 119ms
+ ○ Compiling /chat ...
+ ✓ Compiled /chat in 1690ms (596 modules)
+ GET /chat 200 in 2030ms
+ ○ Compiling /dashboard ...
+ ✓ Compiled /dashboard in 897ms (598 modules)
+ GET /dashboard 200 in 1125ms
+ GET /chat 200 in 66ms
