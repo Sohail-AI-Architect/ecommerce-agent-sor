@@ -8,6 +8,12 @@
 
 A Next.js support-agent demo that combines a System of Record (SOR), deterministic policy checking, human-in-the-loop escalation, and an auditable merchant dashboard. The LLM-style flow can phrase outcomes, but policy decisions stay deterministic: same inputs produce the same audit result.
 
+## Try the demo
+
+Ask for the status of ORD-1003. Compare the returned facts with the source record, then try a request that needs human approval.
+
+[Open the demo](https://ecommerce-agent-sor.vercel.app) · [Inspect CI runs](https://github.com/Sohail-AI-Architect/ecommerce-agent-sor/actions)
+
 ## What This Solves
 
 Customer-support automation becomes risky when refund decisions are hidden inside prompts. This project separates concerns:
