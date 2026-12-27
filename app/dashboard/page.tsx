@@ -6,7 +6,7 @@
  * audit trail fed by GET /api/audit (polled every 4 seconds).
  */
 
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   AlertTriangle,
   BadgeDollarSign,
@@ -31,22 +31,31 @@ export default function DashboardPage() {
   const [feed, setFeed] = useState<GovernanceFeed | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const refresh = useCallback(async () => {
-    try {
-      const res = await fetch("/api/audit", { cache: "no-store" });
-      if (!res.ok) throw new Error(`Request failed with status ${res.status}`);
-      setFeed((await res.json()) as GovernanceFeed);
-      setError(null);
-    } catch {
-      setError("Could not reach the audit service. Retrying…");
-    }
-  }, []);
-
   useEffect(() => {
+    const controller = new AbortController();
+    const { signal } = controller;
+
+    async function refresh() {
+      try {
+        const res = await fetch("/api/audit", { cache: "no-store", signal });
+        if (!res.ok) throw new Error(`Request failed with status ${res.status}`);
+        const data = (await res.json()) as GovernanceFeed;
+        if (!signal.aborted) {
+          setFeed(data);
+          setError(null);
+        }
+      } catch {
+        if (!signal.aborted) setError("Could not reach the audit service. Retrying…");
+      }
+    }
+
     void refresh();
-    const interval = setInterval(() => void refresh(), POLL_INTERVAL_MS);
-    return () => clearInterval(interval);
-  }, [refresh]);
+    const interval = setInterval(refresh, POLL_INTERVAL_MS);
+    return () => {
+      controller.abort();
+      clearInterval(interval);
+    };
+  }, []);
 
   return (
     <div className="mx-auto w-full max-w-6xl flex-1 space-y-6 px-4 py-6 sm:px-6 sm:py-8">

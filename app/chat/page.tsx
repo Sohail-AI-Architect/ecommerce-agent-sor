@@ -68,10 +68,6 @@ export default function ChatPage() {
   const [isTyping, setIsTyping] = useState(false);
   const sessionIdRef = useRef<string>("");
 
-  if (!sessionIdRef.current && typeof window !== "undefined") {
-    sessionIdRef.current = crypto.randomUUID();
-  }
-
   const bottomRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
@@ -82,6 +78,7 @@ export default function ChatPage() {
       const trimmed = text.trim();
       if (!trimmed || isTyping) return;
 
+      sessionIdRef.current ||= crypto.randomUUID();
       setInput("");
       setMessages((prev) => [
         ...prev,
